@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhun — a lightweight music player built with vanilla HTML, CSS and JavaScript.">
+    <title>Dhun — Music Player</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Dhun home">
+            <img src="logo.svg" alt="" width="36" height="36">
+            <span>Dhun</span>
+        </a>
+    </header>
+
+    <main class="layout">
+        <!-- Big "now playing" card -->
+        <section class="hero" aria-label="Now playing">
+            <div class="hero-art">
+                <img id="heroCover" src="" alt="">
+            </div>
+            <p class="eyebrow">Now playing</p>
+            <h2 id="heroTitle" class="hero-title">—</h2>
+            <p id="heroArtist" class="hero-artist">—</p>
+            <button class="hero-play" id="heroPlay">
+                <i class="fa-solid fa-play"></i><span>Play</span>
+            </button>
+        </section>
+
+        <!-- Playlist -->
+        <section class="library" aria-labelledby="playlistTitle">
+            <div class="library-head">
+                <div>
+                    <p class="eyebrow">Playlist</p>
+                    <h1 id="playlistTitle">Hindi Chill Mix</h1>
+                    <p class="meta" id="playlistMeta"></p>
+                </div>
+                <div class="tabs" role="tablist" aria-label="Filter songs">
+                    <button class="tab is-selected" role="tab" aria-selected="true" data-filter="all">All</button>
+                    <button class="tab" role="tab" aria-selected="false" data-filter="liked">
+                        <i class="fa-solid fa-heart"></i> Liked
+                    </button>
+                </div>
+            </div>
+
+            <ol class="track-list" id="trackList"></ol>
+            <p class="empty" id="emptyState" hidden></p>
+        </section>
+    </main>
+
+    <!-- Player bar -->
+    <footer class="player" aria-label="Player controls">
+        <div class="player-track">
+            <img id="playerCover" src="" alt="" width="56" height="56">
+            <div class="player-text">
+                <p id="playerTitle" class="player-title">—</p>
+                <p id="playerArtist" class="player-artist">—</p>
+            </div>
+            <button class="icon-btn like-btn" id="playerLike" aria-pressed="false" aria-label="Like song" title="Like (L)">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="controls">
+                <button class="icon-btn toggle" id="shuffleBtn" aria-pressed="false" aria-label="Shuffle" title="Shuffle (S)">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+                <button class="icon-btn" id="prevBtn" aria-label="Previous" title="Previous (P)">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button class="play-btn" id="playBtn" aria-label="Play" title="Play / Pause (Space)">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="icon-btn" id="nextBtn" aria-label="Next" title="Next (N)">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button class="icon-btn toggle" id="repeatBtn" aria-label="Repeat: off" title="Repeat (R)">
+                    <i class="fa-solid fa-repeat"></i><span class="repeat-one" aria-hidden="true">1</span>
+                </button>
+            </div>
+            <div class="progress">
+                <span id="currentTime" class="time">0:00</span>
+                <input id="seek" class="range" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek">
+                <span id="totalTime" class="time">0:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="shortcutsDialog" class="dialog">
+        <h3>Keyboard shortcuts</h3>
+        <dl class="shortcuts">
+            <dt><kbd>Space</kbd></dt><dd>Play / pause</dd>
+            <dt><kbd>N</kbd> / <kbd>P</kbd></dt><dd>Next / previous song</dd>
+            <dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Seek 5 seconds</dd>
+            <dt><kbd>S</kbd></dt><dd>Shuffle</dd>
+            <dt><kbd>R</kbd></dt><dd>Repeat (off → all → one)</dd>
+            <dt><kbd>L</kbd></dt><dd>Like current song</dd>
+        </dl>
+        <form method="dialog"><button class="hero-play">Got it</button></form>
+    </dialog>
+
+    <script src="songs.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
