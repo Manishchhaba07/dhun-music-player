@@ -10,6 +10,8 @@ A responsive web music player built with **vanilla HTML, CSS and JavaScript**: n
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
+### [▶ Live demo](https://manishchhaba07.github.io/dhun-music-player/)
+
 </div>
 
 ---
@@ -84,6 +86,7 @@ user clicks / keys ──► state object ─┴──► <audio> element
 - **The seek bar jumped while dragging.** The `timeupdate` event kept moving it back to the current time. I added an `isSeeking` flag so the bar ignores updates until you let go.
 - **Hidden songs still showed in the Liked filter.** The CSS `display: flex` on each row overrode the `hidden` attribute. One global rule, `[hidden] { display: none !important; }`, fixed it.
 - **Space bar did two things at once.** When a button had focus, Space both clicked it and toggled play/pause. I made Space always mean play/pause.
+- **Some song durations never appeared on the live site.** The app loaded all 10 files' metadata at once, but browsers limit how many audio files a page can load at the same time, so some requests got stuck. Loading them one after another, with a timeout, fixed it.
 - **Moving to the next song reliably.** Using the `ended` event instead of checking whether the progress reached 100%.
 
 ## Project structure

@@ -299,21 +299,37 @@ function toggleLike(id) {
     save();
 }
 
-// Load each song's metadata in the background to show real durations
-function loadDurations() {
-    SONGS.forEach((song, i) => {
+// Read one file's duration. Resolves with NaN on error or after a timeout,
+// so one bad file can't stop the rest from loading.
+function probeDuration(file, timeoutMs = 10000) {
+    return new Promise((resolve) => {
         const probe = new Audio();
         probe.preload = 'metadata';
-        probe.addEventListener('loadedmetadata', () => {
-            state.durations[i] = probe.duration;
-            const row = el.trackList.querySelector(`.track[data-index="${i}"] .track-duration`);
-            if (row) row.textContent = formatTime(probe.duration);
-            if (i === state.index) el.totalTime.textContent = formatTime(probe.duration);
-            updatePlaylistMeta();
+        const finish = (value) => {
+            clearTimeout(timer);
             probe.removeAttribute('src');                // free the connection
-        }, { once: true });
-        probe.src = song.file;
+            probe.load();
+            resolve(value);
+        };
+        const timer = setTimeout(() => finish(NaN), timeoutMs);
+        probe.addEventListener('loadedmetadata', () => finish(probe.duration), { once: true });
+        probe.addEventListener('error', () => finish(NaN), { once: true });
+        probe.src = file;
     });
+}
+
+// Load durations one at a time: browsers limit how many audio files a page
+// can load at once, and loading all of them together can leave some stuck.
+async function loadDurations() {
+    for (const [i, song] of SONGS.entries()) {
+        const duration = await probeDuration(song.file);
+        if (!Number.isFinite(duration)) continue;
+        state.durations[i] = duration;
+        const row = el.trackList.querySelector(`.track[data-index="${i}"] .track-duration`);
+        if (row) row.textContent = formatTime(duration);
+        if (i === state.index) el.totalTime.textContent = formatTime(duration);
+        updatePlaylistMeta();
+    }
 }
 
 // Lock-screen / media keys / notification controls
